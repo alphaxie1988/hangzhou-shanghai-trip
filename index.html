@@ -162,6 +162,7 @@ dl.meta dd{margin:0;overflow-wrap:anywhere}
 .leg .mode.metro{color:var(--city)}
 .leg .go{margin-left:auto;font-weight:600;font-size:12px;color:var(--city);white-space:nowrap}
 .leg b{color:var(--ink);font-weight:700}
+.leg .mrt{font-size:12px;color:var(--ink3)}
 
 /* ---------- generic sections (Eat, Essentials) ---------- */
 .sect{padding:22px 0 4px}
@@ -300,7 +301,7 @@ dl.meta dd{margin:0;overflow-wrap:anywhere}
 const PLACES = {
   /* ---- Hangzhou ---- */
   hgh: { en: "Hangzhou Xiaoshan Airport (HGH)", cn: "杭州萧山国际机场", city: "hz", kind: "travel", lat: 30.23687, lng: 120.42912, addr: "Xiaoshan District, ~30 km from the hotel", addrCn: "萧山区 杭州萧山国际机场", hours: "24 h", station: "At night: taxi/DiDi only. Rank is outside arrivals.", tip: "Arriving 21:55: allow ~50 min for immigration and bags, then 50 min by taxi." },
-  hzhotel: { en: "Holiday Inn Hangzhou West Lake", cn: "杭州西湖假日酒店", city: "hz", kind: "hotel", lat: 30.26458, lng: 120.16034, addr: "Yan'an Road by Fengqi Road, Gongshu (11–14 & 17–20 Dec)", addrCn: "杭州市拱墅区延安路 凤起路口", hours: "Check-in 14:00 · check-out 12:00", station: "Metro Fengqi Road (凤起路), Lines 1/2, Exit C3", tip: "Not the Mercure on Fengqi Rd, nor the older Hangzhou International Holiday Inn — show the driver the Chinese name." },
+  hzhotel: { en: "Holiday Inn Hangzhou West Lake", cn: "杭州西湖假日酒店", city: "hz", kind: "hotel", lat: 30.26458, lng: 120.16034, addr: "Yan'an Road by Fengqi Road, Gongshu (11–14 & 17–19 Dec)", addrCn: "杭州市拱墅区延安路 凤起路口", hours: "Check-in 14:00 · check-out 12:00", station: "Metro Fengqi Road (凤起路), Lines 1/2, Exit C3", tip: "Not the Mercure on Fengqi Rd, nor the older Hangzhou International Holiday Inn — show the driver the Chinese name." },
   zhiweiguan: { en: "Zhiweiguan (Hubin flagship)", cn: "知味观（湖滨总店）", city: "hz", kind: "food", lat: 30.25497, lng: 120.15883, addr: "83 Renhe Road, Shangcheng", addrCn: "上城区仁和路83号", hours: "07:00–21:00 · breakfast is ordered at the ground-floor counters", price: "~¥30–60 per person", station: "Metro Line 1 Longxiangqiao (龙翔桥), ~5 min walk", tip: "Hangzhou's 160-year-old snack house. Pay at the counter, then hand your ticket to the window for each item." },
   hubin: { en: "West Lake · Hubin lakefront", cn: "西湖 湖滨", city: "hz", kind: "sight", lat: 30.2545, lng: 120.1575, addr: "Hubin Road lakefront", addrCn: "上城区湖滨路 西湖边", hours: "Open 24 h · free", price: "Free", station: "Metro Line 1 Longxiangqiao (龙翔桥), Exit C", img: "https://upload.wikimedia.org/wikipedia/commons/b/b4/Hangzhou-Westsee-42-Bruecke-2012-gje.jpg", imgcap: "West Lake — Gerd Eichmann, Wikimedia Commons", official: "https://westlake.hangzhou.gov.cn/", tip: "Free music fountain at Hubin Park No. 3, 19:30 daily (weather permitting)." },
   brokenbridge: { en: "Broken Bridge", cn: "断桥残雪", city: "hz", kind: "sight", lat: 30.2609, lng: 120.14703, addr: "East end of Bai Causeway, Beishan Street", addrCn: "西湖区北山街 断桥", hours: "Open 24 h · free", price: "Free", station: "Walk 20 min along the lake from Hubin, or bus to 断桥 stop", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Duanqiao.jpg?width=800", imgcap: "Broken Bridge's stone arch with the West Lake hills behind — Wikimedia Commons", tip: "Weekend crowds build after 09:30 — be here early for the photo." },
@@ -325,7 +326,9 @@ const PLACES = {
   greentea: { en: "Green Tea Restaurant (Hubin)", cn: "绿茶餐厅（延安路店）", city: "hz", kind: "food", lat: 30.25415, lng: 120.15986, addr: "98 Yan'an Road, Hubin (Lakeside Yintai in77)", addrCn: "上城区延安路98号", hours: "~10:30–22:00", price: "~¥80–100 per person", station: "Metro Line 1 Longxiangqiao (龙翔桥)", tip: "Expect a queue — take a number on the Dianping/Meituan app on the taxi ride over." },
   animation: { en: "China Animation Museum", cn: "中国动漫博物馆", city: "hz", kind: "sight", lat: 30.16448, lng: 120.20107, addr: "375 Baimahu Road, Binjiang", addrCn: "滨江区白马湖路375号", hours: "Wed–Sun 09:30–16:30, last entry 16:00 · closed Mon & Tue", price: "Free — reserve on the museum's WeChat account (5 days of slots)", station: "Taxi from the hotel ~35 min", phone: "0571-86056757", link: "https://ccam.hzxcw.gov.cn/guide.html", img: "https://upload.wikimedia.org/wikipedia/commons/0/03/Zhongguo_Dongman_Bowuguan.jpg", imgcap: "China Animation Museum — Wikimedia Commons", tip: "Four permanent halls plus interactive kids' zones. Allow 2 hours." },
   binjiangmall: { en: "Longfor Binjiang Paradise Walk", cn: "龙湖杭州滨江天街", city: "hz", kind: "food", lat: 30.20358, lng: 120.19957, addr: "Jiangnan Avenue, Binjiang", addrCn: "滨江区江南大道 龙湖滨江天街", hours: "~10:00–22:00", price: "~¥50–100 per person", tip: "A big mall food floor with family chains — easy with kids, warm, with clean toilets." },
-  shuiguo: { en: "Shuiguo Tangquan bathhouse (Qianjiang Century Park)", cn: "水裹汤泉（钱江世纪公园店）", city: "hz", kind: "sight", lat: 30.2380, lng: 120.2560, addr: "Unit 3, Building 3, Zone A, Qianjiang Century Park, Ningwei, Xiaoshan", addrCn: "萧山区宁围街道钱江世纪公园A区3幢3单元 水裹汤泉", hours: "Open 24 h", price: "Adults ~¥238 (8 h) / ~¥298 (16 h) in 2024; 2026 prices at the Xintiandi branch ~¥369 with meals. Under 1 m reportedly free — check child prices on Meituan/Dianping", station: "Taxi from Binjiang ~20 min · 25 min to the airport", tip: "A Chinese-style 24-hour bathhouse: hot spring pools, steam and sauna rooms, then a shared lounge in the pyjamas they give you, with a buffet, snacks, fruit, massage chairs and a kids' play area. Bathing areas are split men/women. Children go with a parent of the same sex. Pin position is approximate. Prices are from 2024–26 web listings and may be AI-written, so check on Meituan before you go." },
+  urba: { en: "Urba Hotel, Hangzhou Xiaoshan Airport", cn: "杭州萧山国际机场柏纳酒店", city: "hz", kind: "hotel", lat: 30.2335, lng: 120.4030, addr: "4F, Building 3, 92 Xiangfei Road, Xiaoshan (19–20 Dec)", addrCn: "萧山区香飞路92号3幢4楼 杭州萧山国际机场柏纳酒店", hours: "Check-in 14:00 · check-out 12:00 · front desk 24 h", price: "Breakfast ¥29 (under 1.2 m free)", station: "Metro Xingang (新港), ~1.1 km · 2.3 km / ~6 min to the airport", tip: "Free airport shuttle — reportedly leaves on the hour and half-hour; confirm the late-night times at check-in. Free luggage storage. No pool or spa. Pin position is approximate." },
+  kuahuqiao: { en: "Kuahuqiao Site Museum (Xianghu Lake)", cn: "跨湖桥遗址博物馆", city: "hz", kind: "sight", lat: 30.1465, lng: 120.2270, addr: "978 Xianghu Road, Xiaoshan", addrCn: "萧山区湘湖路978号 跨湖桥遗址博物馆", hours: "Tue–Sun 09:00–16:30, last entry 16:00 (Oct–Apr) · closed Mon", price: "Free", station: "Taxi from Binjiang ~20 min · ~35 min on to the airport hotel", phone: "0571-83869286", tip: "Built over the dig itself: the 8,000-year-old dugout canoe — China's oldest — lies in place under glass. Small, warm and an easy hour with kids. Pin position is approximate; 2025 hours, call to check." },
+  xiaodong: { en: "Xiaodong Dayuan (Xiaoshan home cooking)", cn: "萧东大院·地道萧山菜", city: "hz", kind: "food", lat: 30.2200, lng: 120.3760, addr: "Xianfeng Rd at Xiaoqing Ave, ~100 m south, Hongshan Farm, Xiaoshan", addrCn: "萧山区红山农场 先锋路与萧清大道交叉口向南100米", hours: "Lunch & dinner (hours not confirmed)", price: "~¥80–120 per person (estimate)", station: "~10 min taxi to the airport hotel", tip: "Ranked top for the airport area on Dianping (2024). Open kitchen: point at what you want. Order 东坡肉 (savoury Xiaoshan-style braised pork), 大三鲜 (fish balls, meatballs, egg roll and prawns in clear broth), 萧山辣椒菜 (mild) and 萧山大包 buns. Pin is approximate — search the Chinese name in AMAP/Dianping and book a table." },
   /* ---- Shanghai ---- */
   hongqiao: { en: "Shanghai Hongqiao Railway Station", cn: "上海虹桥站", city: "sh", kind: "travel", lat: 31.19612, lng: 121.31611, addr: "1500 Shengui Road, Minhang", addrCn: "闵行区申贵路1500号 上海虹桥站", hours: "Station open all day", station: "Metro Lines 2/10/17 — Hongqiao Railway Station (虹桥火车站)", tip: "Not “Shanghai Station” — that is a different station across town. Food is basic chains (KFC, McDonald's, Starbucks, noodle counters) on the departure level." },
   shhotel: { en: "Jianguo Hidden Hotel (Bund · Jinling East Rd)", cn: "建国璞隐酒店（上海外滩金陵东路店）", city: "sh", kind: "hotel", lat: 31.22937, lng: 121.47717, addr: "531 Jinling East Road, Huangpu (14–17 Dec)", addrCn: "黄浦区金陵东路531号", hours: "Check-in 15:00 · check-out 12:00", station: "Metro Dashijie (大世界), Lines 8/14 — ~200 m", phone: "+86 21 5569 8858", tip: "Online listings show this address as Home Inn Plus (如家精选), part of the same hotel group. Check the name on your booking confirmation before you show a driver." },
@@ -349,6 +352,56 @@ const PLACES = {
 
 /* ================= data: nearby =================
    Optional extras shown under the first card of each anchor place. lat/lng WGS-84. */
+/* Nearest metro station to each place: [English, Chinese, lines, straight-line metres].
+   From OpenStreetMap metro routes (Nov 2026). Walking is usually ~1.3× the straight line. */
+const MRT = {
+  hgh: ["Xiaoshan International Airport", "萧山国际机场", "1/7/19", 170],
+  hzhotel: ["Fengqi Road", "凤起路", "1/2", 150],
+  zhiweiguan: ["Longxiangqiao", "龙翔桥", "1", 240],
+  hubin: ["Longxiangqiao", "龙翔桥", "1", 340],
+  brokenbridge: ["Fengqi Road", "凤起路", "1/2", 1190],
+  gushan: ["Huanglong Cave", "黄龙洞", "3", 1500],
+  louwailou: ["Huanglong Cave", "黄龙洞", "3", 1660],
+  hefang: ["Jiangcheng Road", "江城路", "5/7", 390],
+  congbaohui: ["Jiangcheng Road", "江城路", "5/7", 390],
+  yuyuan: ["Fengqi Road", "凤起路", "1/2", 190],
+  wulin: ["Fengqi Road", "凤起路", "1/2", 230],
+  xixi: ["South Xixi Wetland", "西溪湿地南", "3", 190],
+  xixibieyuan: ["Dongyue", "东岳", "3", 490],
+  wetlandmuseum: ["Dongyue", "东岳", "3", 330],
+  airobox: ["Zhijiang Culture Center", "之江文化中心", "6", 10],
+  hzjiujia: ["Longxiangqiao", "龙翔桥", "1", 330],
+  kuiyuanguan: ["Ding'an Road", "定安路", "1", 590],
+  hzeast: ["Hangzhou East Railway Station", "火车东站", "1/4/6/19", 10],
+  songcheng: ["West Fenghua Road", "枫桦西路", "6", 1780],
+  yongfu: ["Dongyue", "东岳", "3", 2600],
+  longjing: ["Shuicheng Bridge", "水澄桥", "4", 3200],
+  greentea: ["Longxiangqiao", "龙翔桥", "1", 330],
+  animation: ["Jianghui Road", "江晖路", "5", 2230],
+  binjiangmall: ["Jianghan Road", "江汉路", "6", 200],
+  urba: ["Xingang", "新港", "7", 1100],
+  kuahuqiao: ["Xianghu", "湘湖", "1", 2650],
+  xiaodong: ["Kanshan", "坎山", "7", 2630],
+  hongqiao: ["Hongqiao Railway Station", "虹桥火车站", "2/10/17", 170],
+  shhotel: ["Dashijie", "大世界", "8/14", 200],
+  yuyuan_sh: ["Yuyuan Garden", "豫园", "10/14", 540],
+  nanxiang: ["Yuyuan Garden", "豫园", "10/14", 420],
+  chenglonghang: ["East Nanjing Road", "南京东路", "2/10", 190],
+  bund: ["East Nanjing Road", "南京东路", "2/10", 560],
+  taikang: ["East Nanjing Road", "南京东路", "2/10", 200],
+  dahuchun: ["Yuyuan Garden", "豫园", "10/14", 580],
+  pearl: ["Lujiazui", "陆家嘴", "2/14", 340],
+  xiaodadong: ["People’s Square", "人民广场", "1/2/8", 140],
+  sstm: ["Shanghai Science & Technology Museum", "上海科技馆", "2", 230],
+  mitao: ["Loushanguan Road", "娄山关路", "2/15", 490],
+  dexingguan: ["East Nanjing Road", "南京东路", "2/10", 570],
+  wildpark: ["Wild Animal Park", "野生动物园", "16", 2080],
+  xiaoshaoxing: ["East Nanjing Road", "南京东路", "2/10", 190],
+  shendacheng: ["People’s Square", "人民广场", "1/2/8", 470],
+  bakerspice: ["Changshu Road", "常熟路", "1/7", 460],
+  wukang: ["Jiao Tong University", "交通大学", "10/11", 370]
+};
+
 const NEARBY = { /* all pins approximate (±100–300 m) */
   hubin: [
     {"id": "santanboat", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Three_Pools_Mirroring_the_Moon_01_2020-04.jpg?width=800", "cap": "The three stone lanterns standing in West Lake — Wikimedia Commons", "en": "West Lake boat to Three Pools Mirroring the Moon", "cn": "西湖游船（湖滨码头—三潭印月）", "lat": 30.2557, "lng": 120.158, "addr": "Hubin pier, Hubin Rd (by Park No. 1)", "addrCn": "湖滨路 一公园 湖滨码头", "hours": "~08:00–16:30, every 15–30 min", "price": "~¥55–80 adult incl. island entry; under 1.2 m usually free", "dist": "3 min walk", "why": "A big boat out to the island in the middle of the lake — kids can spot the three stone pagodas printed on the ¥1 note.", "link": "https://wanderinchina.com/zh/destinations/hangzhou/west-lake/boat-tours/"},
@@ -390,10 +443,8 @@ const NEARBY = { /* all pins approximate (±100–300 m) */
     {"id": "baimalake", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hangzhou_Whitehorse_Lake_12.JPG?width=800", "cap": "Stone-railed promenade leading to Baima Lake, Binjiang — Wikimedia Commons", "en": "Baima Lake Park lawns", "cn": "白马湖公园", "lat": 30.1625, "lng": 120.1985, "addr": "Baima Lake, Binjiang", "addrCn": "滨江区白马湖公园", "hours": "Open all day", "price": "Free", "dist": "3–5 min walk", "why": "A huge lakeside lawn right outside the museum for kids to run off steam.", "link": "https://hznews.hangzhou.com.cn/chengshi/content/2018-10/19/content_7083410_2.htm"},
     {"id": "changhe", "en": "Changhe Old Street", "cn": "长河老街", "lat": 30.1835, "lng": 120.2005, "addr": "Changhe, Binjiang", "addrCn": "滨江区长河街道 长河老街", "hours": "Street open · shops ~10:00–21:00", "price": "Free", "dist": "8 min taxi", "why": "A restored canal town with Ming–Qing halls, a willow-lined creek and snack shops.", "link": "https://nz.trip.com/moments/poi-changhe-ancient-town-112367889"}
   ],
-  shuiguo: [
-    {"id": "qjcenturypark", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%E9%92%B1%E6%B1%9F%E4%B8%96%E7%BA%AA%E5%85%AC%E5%9B%AD_3.jpg?width=800", "cap": "White lattice-arched pavilion reflected in Qianjiang Century Park — Wikimedia Commons", "en": "Qianjiang Century Park lawns", "cn": "钱江世纪公园", "lat": 30.2408, "lng": 120.26, "addr": "Qianjiang Century City, Ningwei, Xiaoshan", "addrCn": "萧山区宁围街道 钱江世纪公园", "hours": "Open all day", "price": "Free", "dist": "Next door, 2–5 min walk", "why": "Shuiguo is in the park itself: 350,000 m² of riverside lawns, a plant maze and a music fountain. Kids can run around in the open air before going indoors to the warm pools.", "link": "https://hznews.hangzhou.com.cn/chengshi/content/2020-05/31/content_7745762_3.htm"},
-    {"id": "biglotus", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hangzhou_Olympic_Sports_Center_Stadium2021.jpg?width=800", "cap": "Aerial view of the Big Lotus stadium by Qiantang River — Wikimedia Commons", "en": "Hangzhou Olympic Stadium, “Big Lotus”", "cn": "杭州奥体中心体育场（大莲花）", "lat": 30.2295, "lng": 120.229, "addr": "Hangzhou Olympic Sports Centre, Binjiang", "addrCn": "滨江区 杭州奥体中心 大莲花", "hours": "Grounds open; going inside needs booking in the 浙里办 / AI动杭州 mini-program", "price": "Free to walk around", "dist": "8 min taxi", "why": "The 2022 Asian Games main stadium, its roof shaped like 28 big lotus petals. Walk the riverside promenade around it and see the smaller “Little Lotus” tennis centre next door.", "link": "https://www.thepaper.cn/newsDetail_forward_24692750"},
-    {"id": "citybalcony", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/20201012%E4%BB%8E%E9%92%B1%E5%A1%98%E6%B1%9F%E6%B1%9F%E9%9D%A2%E4%B8%8A%E7%A9%BA%E8%A7%82%E7%9C%8B%E9%92%B1%E6%B1%9F%E6%96%B0%E5%9F%8E.jpg?width=800", "cap": "Qianjiang New City skyline and City Balcony from the river — Wikimedia Commons", "en": "Qianjiang New City “City Balcony”", "cn": "钱江新城 城市阳台", "lat": 30.2455, "lng": 120.2135, "addr": "Qianjiang New City riverfront, Shangcheng", "addrCn": "上城区钱江新城 城市阳台", "hours": "Open all day · light show times unconfirmed", "price": "Free", "dist": "15 min taxi across the river", "why": "A huge viewing deck that hangs over the Qiantang River, facing the Big Lotus and the Gate of Hangzhou across the water. Only if you fancy a walk before dinner — it's a 30-min round trip.", "link": "https://hznews.hangzhou.com.cn/chengshi/content/2020-05/31/content_7745762_0.htm"}
+  kuahuqiao: [
+    {"id": "xianghu", "en": "Xianghu Lake shore walk", "cn": "湘湖景区（跨湖桥）", "lat": 30.1480, "lng": 120.2245, "addr": "Xianghu Scenic Area, Xiaoshan", "addrCn": "萧山区 湘湖景区 跨湖桥", "hours": "Lakeside paths open all day · boats ~to 16:00", "price": "Lakeside free", "dist": "Outside the museum, 2–5 min walk", "why": "Hangzhou's 'sister lake' to West Lake, much quieter: willow causeways, the Kuahuqiao bridge itself, and space for kids to run before dinner.", "link": "https://hznews.hangzhou.com.cn/jingji/content/2022-01/19/content_8149284.htm"}
   ],
   yuyuan_sh: [
     {"id": "chenxiangge", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%E4%B8%8A%E6%B5%B7%E6%B2%89%E9%A6%99%E9%98%812019.jpg?width=800", "cap": "Chenxiang Pavilion courtyard with incense burner and bonsai — Wikimedia Commons", "en": "Chenxiang Pavilion", "cn": "沉香阁", "lat": 31.2306, "lng": 121.4855, "addr": "29 Chenxiangge Rd", "addrCn": "黄浦区沉香阁路29号", "hours": "Daily 07:00–16:00", "price": "¥10", "dist": "5 min walk", "why": "A quiet working nunnery with a Guanyin carved from fragrant agarwood. Closes 16:00 — go straight there at 15:45.", "link": "https://www.smartshanghai.com/venue/22924/chen-xiang-pavilion"},
@@ -447,15 +498,14 @@ const DAYS = [
     { at: "19:05", to: "20:15", kind: "dessert", p: "wulin", order: "冻豆花 chilled sweet tofu pudding · 拇指生煎 thumb-sized pan-fried buns · candied hawthorn (糖葫芦)", leg: { mode: "walk", min: 5 } }
   ] },
 
-{ date: "2026-12-13", city: "hz", seal: "十三", title: "Wetlands, robots, Songcheng",
-  sum: "A boat through the Xixi reeds, then out to the Qiantang River: 90 robots, and 2 km away a Song-dynasty town and its big show.",
-  facts: [{ icon: "taxi", t: "Taxis today ~¥160 total" }, { warn: true, t: "AIROBOX last entry 17:00 · Songcheng: book the 19:30 show" }, { warn: true, t: "Sunday — Songcheng will be busy" }],
+{ date: "2026-12-13", city: "hz", seal: "十三", title: "Robots, then a whole day in Songcheng",
+  sum: "Out to the Qiantang River: 90 robots first thing, then the rest of the day in a Song-dynasty town 2 km away, ending with its big show.",
+  facts: [{ icon: "taxi", t: "Taxis today ~¥110 total" }, { warn: true, t: "AIROBOX opens 09:00 · Songcheng: book the 19:30 show" }, { warn: true, t: "Sunday — Songcheng will be busy" }],
   slots: [
     { at: "08:00", to: "08:30", kind: "breakfast", p: "hzhotel", title: "Hotel breakfast", what: "Fill up — it's a long day." },
-    { at: "09:00", to: "11:45", kind: "sight", p: "xixi", what: "Electric boat loop first (sit inside — it's cold on the water), then walk the Plum Causeway back. Reeds are at their best in early December.", leg: { mode: "taxi", min: 30, cost: "¥35–45" } },
-    { at: "12:00", to: "13:00", kind: "lunch", p: "xixibieyuan", order: "龙井虾仁 · 东坡肉 · 西湖莼菜汤 water-shield soup · rice and greens for the kids", leg: { mode: "taxi", min: 10, cost: "~¥15" } },
-    { at: "13:45", to: "15:45", kind: "sight", p: "airobox", what: "Robot band, robot dogs, mech battles, a brain-controlled race.", note: "Last entry 17:00 — plenty of buffer.", leg: { mode: "taxi", min: 40, cost: "¥55–70" } },
-    { at: "15:55", to: "17:15", kind: "sight", p: "songcheng", what: "Song-dynasty streets, street performances, the haunted house for brave kids. Lanterns come on around 17:00.", leg: { mode: "taxi", min: 7, cost: "~¥14", text: "About 2 km up Zhijiang Road" } },
+    { at: "09:10", to: "11:30", kind: "sight", p: "airobox", what: "Robot band, robot dogs, mech battles, a brain-controlled race — quieter right after opening.", leg: { mode: "taxi", min: 40, cost: "¥55–70" } },
+    { at: "11:40", to: "12:45", kind: "lunch", p: "songcheng", title: "Lunch on Songcheng's food street", order: "葱包桧 scallion pancake rolls · 片儿川 noodles · 定胜糕 rice cakes — ~¥40–60 per person", note: "Your park + show ticket covers the day — keep it handy for re-entry checks.", leg: { mode: "taxi", min: 7, cost: "~¥14", text: "About 2 km up Zhijiang Road" } },
+    { at: "12:45", to: "17:15", kind: "sight", p: "songcheng", title: "Songcheng: the whole afternoon", what: "Song-dynasty streets, street shows on the hour, the haunted house for brave kids, swings and folk games. Lanterns come on around 17:00.", note: "If a 14:00 daytime show runs, you can watch it now and skip the evening one — check the times on the ticket." },
     { at: "17:15", to: "18:15", kind: "dinner", p: "songcheng", title: "Dinner on Songcheng's food street", order: "东坡肉 · 西湖醋鱼 · 定胜糕 · 葱包桧 — ~¥50–80 per person", note: "Eat before 18:15, when the show crowd arrives." },
     { at: "19:30", to: "20:30", kind: "sight", p: "songcheng", title: "The Romance of the Song Dynasty", cn: "宋城千古情", what: "The 60-minute stage show: flying horses, a flood and a 3D waterfall.", note: "In 2025 the evening shows were 18:00 and 19:30. Off-season evening shows are usually ~19:20/19:30; an 18:00 show is not guaranteed in December. Check the time on your dated ticket.", warn: true },
     { at: "21:15", kind: "hotel", p: "hzhotel", what: "Expect a short wait for taxis after the show. Pack for Shanghai in the morning.", leg: { mode: "taxi", min: 40, cost: "¥55–70" } }
@@ -520,32 +570,32 @@ const DAYS = [
     { at: "19:45", kind: "hotel", p: "hzhotel", what: "Early night.", leg: { mode: "metro", min: 12, cost: "¥2", text: "Line 1 Longxiangqiao → Fengqi Road (1 stop)" } }
   ] },
 
-{ date: "2026-12-18", city: "hz", seal: "十八", title: "Temples and tea hills",
-  sum: "A quiet hillside temple, temple noodles, then the tea museum and a cup of Longjing in the village where it grows.",
-  facts: [{ warn: true, t: "Yongfu: book at least 1 day ahead" }, { icon: "taxi", t: "Short taxis today, all under 30 min" }],
+{ date: "2026-12-18", city: "hz", seal: "十八", title: "Temple, tea and wetland boats",
+  sum: "A quiet hillside temple, a pot of Longjing in the tea village, lunch at Xixi Paradise, then the afternoon on boats and boardwalks in Xixi Wetland.",
+  facts: [{ warn: true, t: "Yongfu & Xixi: book at least 1 day ahead" }, { icon: "taxi", t: "Short taxis today, all under 35 min" }],
   slots: [
     { at: "07:45", to: "08:10", kind: "breakfast", p: "hzhotel", title: "Hotel breakfast" },
     { at: "08:35", to: "10:30", kind: "sight", p: "yongfu", what: "Climb the terraced halls through the bamboo, then the Feilai Peak cliff carvings on the way out.", note: "Bring every passport — you'll scan in by name.", leg: { mode: "taxi", min: 25, cost: "¥30–40" } },
-    { at: "10:45", to: "11:30", kind: "lunch", p: "lingyinmian", order: "素面 — vegetarian temple noodles, ~¥15–20", leg: { mode: "walk", min: 10 } },
-    { at: "11:50", to: "13:20", kind: "sight", p: "teamuseum", what: "Tea-covered hillsides, ponds and pavilions with indoor halls on how tea is grown, rolled and brewed. Free.", leg: { mode: "taxi", min: 12, cost: "~¥18" } },
-    { at: "13:40", to: "15:15", kind: "sight", p: "longjing", what: "Sit at a tea farmer's house above the terraces with a pot of 龙井 Longjing green tea. Kids can walk the terrace paths.", note: "Agree the price per pot before you sit (~¥50–100 per person is normal). Don't buy tea from touts on the road.", warn: true, leg: { mode: "taxi", min: 8, cost: "~¥14" } },
-    { at: "15:45", to: "17:00", kind: "hotel", p: "hzhotel", what: "Rest and warm up.", leg: { mode: "taxi", min: 30, cost: "¥35–45" } },
-    { at: "17:15", to: "18:45", kind: "dinner", p: "greentea", order: "面包诱惑 “Bread Temptation” (¥35, with ice cream) · 绿茶烤鸡 roast chicken · 粉丝裹虾 vermicelli prawns · 西湖醋鱼", note: "Take a queue number on Dianping/Meituan before you leave the hotel.", leg: { mode: "metro", min: 12, cost: "¥2", text: "Line 1 Fengqi Road → Longxiangqiao (1 stop)" } },
-    { at: "19:00", kind: "hotel", p: "hzhotel", what: "Pack tonight — you check out tomorrow at 09:00 and don't come back. Optional first: the West Lake music fountain at Hubin Park No. 3, 19:30, is on the way.", leg: { mode: "metro", min: 12, cost: "¥2", text: "Line 1 Longxiangqiao → Fengqi Road" } }
+    { at: "10:50", to: "11:50", kind: "sight", p: "longjing", what: "Sit at a tea farmer's house above the terraces with a pot of 龙井 Longjing green tea. Kids can walk the terrace paths.", note: "Agree the price per pot before you sit (~¥50–100 per person is normal). Don't buy tea from touts on the road.", warn: true, leg: { mode: "taxi", min: 15, cost: "~¥20" } },
+    { at: "12:20", to: "13:20", kind: "lunch", p: "xixibieyuan", order: "龙井虾仁 · 东坡肉 · 西湖莼菜汤 water-shield soup · rice and greens for the kids", note: "Lunch service ends 14:00.", leg: { mode: "taxi", min: 30, cost: "¥35–45" } },
+    { at: "13:40", to: "16:45", kind: "sight", p: "xixi", what: "Electric boat loop first (sit inside — it's cold on the water), hop off at Hezhu Old Street for hot snacks, then walk the Plum Causeway back.", note: "Last entry 17:00, park closes 17:30 — sunset is ~16:55.", leg: { mode: "taxi", min: 12, cost: "~¥18" } },
+    { at: "17:15", to: "18:00", kind: "hotel", p: "hzhotel", what: "Rest and warm up.", leg: { mode: "taxi", min: 30, cost: "¥35–45" } },
+    { at: "18:15", to: "19:45", kind: "dinner", p: "greentea", order: "面包诱惑 “Bread Temptation” (¥35, with ice cream) · 绿茶烤鸡 roast chicken · 粉丝裹虾 vermicelli prawns · 西湖醋鱼", note: "Take a queue number on Dianping/Meituan before you leave the hotel.", leg: { mode: "metro", min: 12, cost: "¥2", text: "Line 1 Fengqi Road → Longxiangqiao (1 stop)" } },
+    { at: "20:00", kind: "hotel", p: "hzhotel", what: "Pack tonight — you check out tomorrow at 09:00 and don't come back.", leg: { mode: "metro", min: 12, cost: "¥2", text: "Line 1 Longxiangqiao → Fengqi Road" } }
   ] },
 
-{ date: "2026-12-19", city: "hz", seal: "十九", title: "Cartoons, a long soak, the flight",
-  sum: "Check out after breakfast, drop the bags at the bathhouse, the animation museum, then the rest of the day soaking, eating and napping at Shuiguo until it's time for the airport 25 minutes away.",
-  facts: [{ warn: true, t: "Check out ~09:00 — bags go to Shuiguo" }, { icon: "plane", t: "Leave Shuiguo 22:30 for 02:15 flight" }, { icon: "bed", t: "Kids can nap in the Shuiguo lounge" }],
+{ date: "2026-12-19", city: "hz", seal: "十九", title: "Cartoons, an 8,000-year-old canoe, the flight",
+  sum: "Breakfast out, check out and take the bags along all day: the animation museum, lunch in Binjiang, the oldest canoe in China at Xianghu Lake, a Xiaoshan farewell dinner, then a few hours' sleep before the shuttle to the airport.",
+  facts: [{ warn: true, t: "Check out 09:00 — suitcases come with you all day: book big-boot DiDis" }, { icon: "plane", t: "Hotel shuttle ~23:00 for 02:15 flight" }, { icon: "bed", t: "Kids sleep 19:30–22:30 in a real bed" }],
   slots: [
-    { at: "08:00", to: "08:45", kind: "breakfast", p: "hzhotel", title: "Hotel breakfast, then check out", what: "Bags packed the night before. Check out by 09:00." },
-    { at: "09:25", to: "09:40", kind: "sight", p: "shuiguo", title: "Drop bags at Shuiguo", what: "Leave the suitcases at the front desk, then straight back out.", note: "Confirm luggage storage when you buy the ticket (Meituan chat or phone). If they can't hold bags, ask the hotel to keep them — the airport run via the hotel adds ~45 min.", warn: true, leg: { mode: "taxi", min: 35, cost: "¥50–65", text: "With luggage — book a DiDi with a big boot" } },
-    { at: "10:00", to: "12:00", kind: "sight", p: "animation", what: "Four permanent halls and the interactive kids' zones.", leg: { mode: "taxi", min: 15, cost: "~¥25" } },
-    { at: "12:05", to: "13:15", kind: "lunch", p: "binjiangmall", what: "Family chains on the restaurant floors — try 外婆家 or 新白鹿 if there, for cheap Hangzhou home cooking.", leg: { mode: "taxi", min: 12, cost: "~¥18" } },
-    { at: "13:35", to: "18:00", kind: "sight", p: "shuiguo", title: "Shuiguo: pools, steam and sauna", what: "Hot spring pools, steam and sauna, then pyjamas, fruit and snacks in the lounge.", note: "Bathing areas are split men/women — kids go with a parent of the same sex.", warn: true, leg: { mode: "taxi", min: 20, cost: "¥30–40", text: "Across into Xiaoshan" } },
-    { at: "18:00", to: "19:30", kind: "dinner", p: "shuiguo", title: "Farewell dinner at the Shuiguo buffet", what: "Included in a ticket with meals — hot dishes, noodles, fruit and desserts. Order à la carte if the buffet isn't on at your ticket level." },
-    { at: "19:30", to: "22:15", kind: "hotel", p: "shuiguo", title: "Rest in the lounge", what: "Kids nap in the rest hall; one last soak and shower; change into travel clothes by 22:00." },
-    { at: "22:30", kind: "travel", p: "hgh", title: "Leave for the airport", what: "Book a DiDi at 22:15. Arrive ~23:00 for SQ839 at 02:15 — check-in for international flights closes 60 min before departure.", leg: { mode: "taxi", min: 25, cost: "¥55–75" } }
+    { at: "07:45", to: "08:30", kind: "breakfast", p: "zhiweiguan", title: "Breakfast out — no hotel breakfast today", order: "猫耳朵 'cat's ear' pasta soup · 片儿川 noodles · 葱包桧 scallion rolls · 西湖藕粉 lotus-root pudding for the kids", note: "Leave the bags in the room (or with the front desk) and go out light.", leg: { mode: "taxi", min: 6, cost: "~¥13", text: "Or walk 15 min down Yan'an Road" } },
+    { at: "08:45", to: "09:00", kind: "hotel", p: "hzhotel", title: "Back to the hotel and check out", what: "Bags packed the night before. Check out by 09:00.", leg: { mode: "taxi", min: 6, cost: "~¥13" } },
+    { at: "09:40", to: "12:00", kind: "sight", p: "animation", what: "Four permanent halls and the interactive kids' zones.", note: "You have the suitcases with you — ask at security/the cloakroom to leave them there while you go round.", warn: true, leg: { mode: "taxi", min: 35, cost: "¥60–75", text: "With luggage — book a DiDi with a big boot (6-seater / 商务车)" } },
+    { at: "12:15", to: "13:30", kind: "lunch", p: "binjiangmall", what: "Family chains on the restaurant floors — try 外婆家 or 新白鹿 if there, for cheap Hangzhou home cooking.", leg: { mode: "taxi", min: 12, cost: "~¥25", text: "With luggage — big-boot DiDi" } },
+    { at: "13:50", to: "16:30", kind: "sight", p: "kuahuqiao", what: "The 8,000-year-old dugout canoe, still lying where it was dug up, then a walk along the Xianghu lakeshore outside.", note: "Last entry 16:00. Hours are from 2025 — call 0571-83869286 to check.", warn: true, leg: { mode: "taxi", min: 20, cost: "¥35–50", text: "With luggage — big-boot DiDi" } },
+    { at: "17:00", to: "18:45", kind: "dinner", p: "xiaodong", title: "Farewell dinner: Xiaoshan home cooking", order: "东坡肉 Xiaoshan braised pork · 大三鲜 three-treasure soup · 萧山辣椒菜 mild chilli greens · 萧山大包 buns · 白切鸡 white-cut chicken", note: "Book a table on Dianping. If it's full: 新白鹿 at Binjiang mall for lunch-style Hangzhou food, or the airport T4 food court.", leg: { mode: "taxi", min: 30, cost: "¥60–80", text: "With luggage — big-boot DiDi, along the river into Xiaoshan" } },
+    { at: "19:00", to: "22:45", kind: "hotel", p: "urba", title: "Check in and sleep", what: "Kids to bed straight away; set an alarm for 22:30. Showers and travel clothes before leaving.", leg: { mode: "taxi", min: 10, cost: "~¥20" } },
+    { at: "23:00", kind: "travel", p: "hgh", title: "Hotel shuttle to the airport", what: "Free shuttle, ~6 min to T4. Arrive ~23:10 for SQ839 at 02:15 — check-in for international flights closes 60 min before departure.", note: "Confirm at check-in that the shuttle runs at 23:00; if not, DiDi ~¥15.", warn: true, leg: { mode: "taxi", min: 6, cost: "Free shuttle" } }
   ] },
 
 { date: "2026-12-20", city: "hz", seal: "二十", title: "Fly home",
@@ -604,22 +654,22 @@ const TODO = [
   { k: "mitao", t: "Mitao Yayan dinner (Tue 15, 17:45)", due: "Phone", d: "+86 177 9870 8896 — book and confirm the Nanfeng City branch." },
   { k: "yuyuanhz", t: "Yuyuan Yong-Shao Hui dinner (Sat 12, 17:30)", due: "Dianping", d: "Book on Dianping/Meituan." },
   { k: "pearl", t: "Oriental Pearl Tower, two-sphere (Tue 15, 09:10)", due: "1–3 days ahead", d: "WeChat or Trip.com. ¥199 adult / ¥99 child." },
-  { k: "xixi", t: "Xixi Wetland + boat (Sun 13)", due: "From 6 Dec", d: "Real-name, opens 7 days ahead. ¥70 if booked a day ahead on the official WeChat; boat ¥60." },
+  { k: "xixi", t: "Xixi Wetland + boat (Fri 18)", due: "From 11 Dec", d: "Real-name, opens 7 days ahead. ¥70 if booked a day ahead on the official WeChat; boat ¥60." },
   { k: "wetland", t: "China Wetland Museum (Thu 17)", due: "WeChat", d: "Free — reserve on the museum's WeChat account." },
   { k: "yongfu", t: "Yongfu Temple (Fri 18, morning)", due: "11–17 Dec", d: "Free, real-name, at least 1 day ahead (no same-day), up to 7 days, in the 杭州灵隐飞来峰 Alipay/WeChat mini-program. Passports accepted." },
   { k: "anim", t: "China Animation Museum (Sat 19)", due: "From 14 Dec", d: "Free — museum WeChat account, 5 days of slots." },
-  { k: "spa", t: "Shuiguo Tangquan, Qianjiang Century Park (Sat 19, 09:25 bags · 13:35–22:30)", due: "Meituan / Dianping", d: "Search 水裹汤泉 钱江世纪公园店. Buy a 16-hour ticket with meals — you're there ~9 hours and eat dinner there. Check the child price (under 1 m reportedly free) and ask them to hold luggage from 09:30." },
+  { k: "xiaodong", t: "萧东大院 dinner table (Sat 19, 17:00)", due: "Dianping", d: "Search 萧东大院 地道萧山菜 — book for 17:00. Also message the Urba hotel to confirm the 23:00 airport shuttle." },
   { k: "apps", t: "Phone set-up", due: "Before you fly", d: "Alipay + WeChat Pay with a foreign card · AMAP (高德地图) · DiDi (inside Alipay works) · Trip.com · a roaming eSIM (Google/WhatsApp need it)." }
 ];
 
 const ESSENTIALS = [
-  { icon: "plane", h: "Flights", html: `<ul><li><b>Out:</b> TR188 Singapore 16:45 → Hangzhou 21:55, Fri 11 Dec</li><li><b>Home:</b> SQ839 Hangzhou 02:15 → Singapore 07:15, Sun 20 Dec — it's the night of Sat 19. Leave Shuiguo 22:30.</li><li>Arrival night, airport → hotel: taxi/DiDi only, 45–50 min, ¥110–140. Departure night, Shuiguo → airport: ~25 min, ¥55–75.</li></ul>` },
-  { icon: "bed", h: "Hotels", html: `<ul><li><b>11–14 & 17–19 Dec:</b> (check out Sat 19 morning) Holiday Inn Hangzhou West Lake (杭州西湖假日酒店), Yan'an Rd at Fengqi Rd. Metro Fengqi Road, Lines 1/2, Exit C3.</li><li><b>14–17 Dec:</b> Jianguo Hidden Hotel, 531 Jinling East Rd, Shanghai (建国璞隐酒店 金陵东路531号). Metro Dashijie, Lines 8/14. +86 21 5569 8858.</li></ul><p class="note warn">Online listings show the Shanghai address as Home Inn Plus (如家精选) — check the hotel name on your booking.</p>` },
+  { icon: "plane", h: "Flights", html: `<ul><li><b>Out:</b> TR188 Singapore 16:45 → Hangzhou 21:55, Fri 11 Dec</li><li><b>Home:</b> SQ839 Hangzhou 02:15 → Singapore 07:15, Sun 20 Dec — it's the night of Sat 19. Urba hotel shuttle ~23:00.</li><li>Arrival night, airport → hotel: taxi/DiDi only, 45–50 min, ¥110–140. Departure night: free Urba hotel shuttle, ~6 min to the airport.</li></ul>` },
+  { icon: "bed", h: "Hotels", html: `<ul><li><b>11–14 & 17–19 Dec:</b> (check out Sat 19 morning) Holiday Inn Hangzhou West Lake (杭州西湖假日酒店), Yan'an Rd at Fengqi Rd. Metro Fengqi Road, Lines 1/2, Exit C3.</li><li><b>19–20 Dec:</b> Urba Hotel by Xiaoshan Airport (杭州萧山国际机场柏纳酒店), 92 Xiangfei Rd — a few hours' sleep before the 02:15 flight. Free airport shuttle.</li><li><b>14–17 Dec:</b> Jianguo Hidden Hotel, 531 Jinling East Rd, Shanghai (建国璞隐酒店 金陵东路531号). Metro Dashijie, Lines 8/14. +86 21 5569 8858.</li></ul><p class="note warn">Online listings show the Shanghai address as Home Inn Plus (如家精选) — check the hotel name on your booking.</p>` },
   { icon: "map", h: "Using the maps", html: `<ul><li><b>AMAP route</b> opens the 高德地图 app (or the AMAP website) with a route from where you are — it picks walking, metro or driving to match the plan.</li><li><b>Taxi card</b> shows the destination in big Chinese characters for a taxi driver.</li><li>The maps in this app are AMAP's, with English and Chinese labels. Pins marked as approximate in their notes may be off by up to ~150 m.</li></ul>` },
   { icon: "metro", h: "Metro & taxis", html: `<ul><li>Both cities: scan the metro gate with the Alipay transport QR code (乘车码). Kids under 1.3 m ride free.</li><li>DiDi works in English inside Alipay. Taxis start ~¥13 (Hangzhou) / ~¥16 (Shanghai).</li><li>Rush hour 07:30–09:00 and 17:00–19:00: the metro is faster than taxis.</li></ul>` },
   { icon: "train", h: "High-speed trains", html: `<ul><li>Hangzhou East ↔ Shanghai Hongqiao, 45–60 min, every 5–20 min, ~¥73.</li><li>Your passport is your ticket — scan it at the gate.</li><li>Arrive 40 min early: Hongqiao is huge, and security queues are long.</li></ul>` },
-  { icon: "temp", h: "Weather & packing", html: `<ul><li>Highs ~11 °C, lows ~3–4 °C, damp and windy by the water. Indoors is often barely heated.</li><li>Hats, gloves, thermal layers, waterproof shoes. Nothing to pack for the bathhouse — towels, pyjamas and toiletries are provided.</li><li>Tissues and hand sanitiser — many public toilets have no paper.</li></ul>` },
-  { icon: "alert", h: "What the sense-check changed", html: `<ul><li><b>Hangzhou Paradise is closed all winter</b> (30 Nov–5 Mar). Sat 19 is now the Animation Museum and a bathhouse afternoon.</li><li><b>Spa:</b> the Four Seasons spa is swapped for Shuiguo Tangquan (水裹汤泉) in Xiaoshan — a 24-hour Chinese bathhouse with food and a kids' area included.</li><li><b>Shanghai Natural History Museum is closed Tuesdays</b> — the Science & Technology Museum takes Tue afternoon; Wed is a full Wild Animal Park day.</li><li><b>Wu Kang Lu moved to Thu morning</b> — on Monday night it was dark and the house museums were closed.</li><li><b>Mon evening</b> is now Yuyuan at dusk → crab dinner → the Bund lit up (8 min walk from dinner), all in one loop.</li><li><b>Songcheng moved from Thu 17 to Sun 13</b> — it's 2 km from AIROBOX, so one trip out to the Qiantang River instead of two, and not on a train day. The Wetland Museum moved to Thu 17 afternoon to make room.</li><li><b>Yunnan South Road food street</b> moved to Shanxi S / Fujian Middle Rd in Feb 2026. <b>Farine on Wukang Road</b> has closed.</li><li><b>Polar Ocean Park dropped</b> — poor reviews and not good value for the price (~¥360 adult). Fri 18 afternoon is now the China Tea Museum and a pot of tea in Longjing Village, 10 min from Lingyin.</li><li><b>Zhejiang Museum Gushan hall</b> is closed for renovation since Aug 2026 — removed from Sat 12.</li><li><b>Songcheng:</b> no December show times published yet. Off-season evening shows are usually ~19:20/19:30; 18:00 may not run.</li><li>Skipped: Hangzhou Polar Ocean Park, Hangzhou Zoo, Shanghai Disneyland, Chuiyun Tongtian River, Hengdian, Astronomy Museum, Natural History Museum, MeLand Club.</li></ul>` }
+  { icon: "temp", h: "Weather & packing", html: `<ul><li>Highs ~11 °C, lows ~3–4 °C, damp and windy by the water. Indoors is often barely heated.</li><li>Hats, gloves, thermal layers, waterproof shoes.</li><li>Tissues and hand sanitiser — many public toilets have no paper.</li></ul>` },
+  { icon: "alert", h: "What the sense-check changed", html: `<ul><li><b>Hangzhou Paradise is closed all winter</b> (30 Nov–5 Mar). Sat 19 is now the Animation Museum and Xianghu Lake.</li><li><b>Last night:</b> the bathhouse is replaced by a booked room at the Urba airport hotel. Sat 19 afternoon is now the Kuahuqiao canoe museum at Xianghu Lake (on the way), with a Xiaoshan home-cooking dinner 10 min from the hotel.</li><li><b>Shanghai Natural History Museum is closed Tuesdays</b> — the Science & Technology Museum takes Tue afternoon; Wed is a full Wild Animal Park day.</li><li><b>Wu Kang Lu moved to Thu morning</b> — on Monday night it was dark and the house museums were closed.</li><li><b>Mon evening</b> is now Yuyuan at dusk → crab dinner → the Bund lit up (8 min walk from dinner), all in one loop.</li><li><b>Songcheng moved from Thu 17 to Sun 13</b> — it's 2 km from AIROBOX, so one trip out to the Qiantang River instead of two, and not on a train day. The Wetland Museum moved to Thu 17 afternoon to make room.</li><li><b>Yunnan South Road food street</b> moved to Shanxi S / Fujian Middle Rd in Feb 2026. <b>Farine on Wukang Road</b> has closed.</li><li><b>Polar Ocean Park dropped</b> — poor reviews and not good value for the price (~¥360 adult). Fri 18 now has a pot of tea in Longjing Village, 15 min from Lingyin.</li><li><b>Xixi Wetland moved from Sun 13 to Fri 18</b> — Sun 13 is AIROBOX in the morning and a full afternoon and evening at Songcheng. The Tea Museum and the Lingyin temple noodles were dropped to make room.</li><li><b>Zhejiang Museum Gushan hall</b> is closed for renovation since Aug 2026 — removed from Sat 12.</li><li><b>Songcheng:</b> no December show times published yet. Off-season evening shows are usually ~19:20/19:30; 18:00 may not run.</li><li>Skipped: Hangzhou Polar Ocean Park, Hangzhou Zoo, Shanghai Disneyland, Chuiyun Tongtian River, Hengdian, Astronomy Museum, Natural History Museum, MeLand Club.</li></ul>` }
 ];
 
 /* ================= engine ================= */
@@ -730,7 +780,7 @@ function placeDetails(p) {
 function slotHTML(s, di, si, num, near) {
   const k = KIND[s.kind] || KIND.sight, p = PLACES[s.p];
   const key = `v2-${di}-${si}`, done = store.get(key) === "1";
-  const leg = s.leg ? legHTML(s.leg, p) : "";
+  const leg = s.leg ? legHTML(s.leg, p, s.p) : "";
   const name = s.title || (p ? p.en : ""), cn = s.cn || (p ? p.cn : "");
   const navMode = s.leg ? (MODE[s.leg.mode] || MODE.metro)[2] : "bus";
   return `${leg}<li class="slot k-${k.group} ${done ? "done" : ""}" data-at="${s.at}" data-to="${s.to || ""}" id="s-${di}-${si}">
@@ -764,9 +814,15 @@ function nearbyHTML(id) {
     </div>`; }).join("")}</details>`;
 }
 
-function legHTML(l, p) {
+function mrtLine(k) {
+  const r = MRT[k]; if (!r) return "";
+  const d = r[3] >= 1000 ? `${(r[3] / 1000).toFixed(1)} km` : `${r[3]} m`;
+  return `<br><span class="mrt">Nearest metro: ${r[0]} ${r[1]} · Line${r[2].includes("/") ? "s" : ""} ${r[2]} · ~${d} away</span>`;
+}
+
+function legHTML(l, p, k) {
   const m = MODE[l.mode] || MODE.metro;
-  const body = `<span class="mode ${m[0]}">${ic(m[0], "sm")}</span><span><b>${m[1]}</b>${l.min ? ` · ${l.min} min` : ""}${l.cost ? ` · ${l.cost}` : ""}${l.text ? `<br>${l.text}` : ""}</span>`;
+  const body = `<span class="mode ${m[0]}">${ic(m[0], "sm")}</span><span><b>${m[1]}</b>${l.min ? ` · ${l.min} min` : ""}${l.cost ? ` · ${l.cost}` : ""}${l.text ? `<br>${l.text}` : ""}${l.mode === "taxi" ? mrtLine(k) : ""}</span>`;
   return `<li class="leg" aria-label="Getting there"><span class="rail"></span>${p && p.g && l.mode !== "plane" ? `<a href="${amapNav(p, m[2])}" target="_blank" rel="noopener">${body}<span class="go">AMAP ›</span></a>` : `<div class="l">${body}</div>`}</li>`;
 }
 
