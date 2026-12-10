@@ -78,6 +78,9 @@ main{max-width:1180px;margin:0 auto;padding:0 16px calc(96px + var(--safe-b))}
 .dayhead h1{font-size:clamp(25px,6.4vw,34px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:6px 0 6px}
 .dayhead p{margin:0;color:var(--ink2);font-size:14.5px}
 .facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.plantabs{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.ptab{font:700 13px/1.2 var(--sans);padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer}
+.ptab.on{background:var(--city);border-color:var(--city);color:#fff}
 .fact{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
 .fact.warn{background:var(--seal-soft);border-color:#f2c9c3;color:#8c241c}
 
@@ -585,7 +588,8 @@ const DAYS = [
 { date: "2026-12-18", city: "hz", seal: "十八", title: "Temples and tea hills",
   sum: "A quiet hillside temple, temple noodles, the tea museum and a cup of Longjing in the village where it grows, then West Lake at dusk.",
   facts: [{ warn: true, t: "Yongfu: book at least 1 day ahead" }, { icon: "taxi", t: "Short taxis today, all under 30 min" }, { icon: "sun", t: "Sunset ~16:55" }],
-  alt: { title: "Alternate plan — OMG Heartbeat Park, full day", sum: "Swap the whole day to OMG Heartbeat Park in Tonglu (the \"OMG\" place from the original list) — glass sky bridge, sky luge and an underground river boat ride. About 1.5 hours from Hangzhou, so it needs the full day. Fri 18 is the only clean day for it: no train, nothing booked, hotel base, no suitcases. If you pick this, Yongfu Temple and the Tea Museum move to Sat 19 morning in place of the Animation Museum, or drop them — Yongfu is not booked yet.",
+  alt: { title: "OMG Heartbeat Park, full day", sum: "Swap the whole day to OMG Heartbeat Park in Tonglu (the \"OMG\" place from the original list) — glass sky bridge, sky luge and an underground river boat ride. About 1.5 hours from Hangzhou, so it needs the full day. Fri 18 is the only clean day for it: no train, nothing booked, hotel base, no suitcases. If you pick this, Yongfu Temple and the Tea Museum move to Sat 19 morning in place of the Animation Museum, or drop them — Yongfu is not booked yet.",
+    facts: [{ warn: true, t: "Super pass ¥399/adult · family ¥949 (2 adults + 1 child)" }, { warn: true, t: "Fri 18: light rain, high 8°C, feels 3°C — cave is fine, mountain rides will be cold and wet" }, { icon: "taxi", t: "~1.5 h from Hangzhou each way" }],
     slots: [
     { at: "07:30", kind: "travel", p: "omg", title: "Leave the hotel for Tonglu", what: "DiDi / hired car ~1.5 h (¥150–250 one way), or high-speed train Hangzhou East → Tonglu ~40 min, then a DiDi to the park (~¥140–150).", leg: { mode: "taxi", min: 90, cost: "¥150–250" } },
     { at: "09:00", to: "12:00", kind: "sight", p: "omg", what: "Glass Lingyun Sky Bridge (300 m across the valley), Jiutian Sky Corridor, then the 2.5 km sky luge — you control the speed.", note: "Park hours 08:30–18:00, last admission 16:30. Some rides need 1.2 m minimum.", warn: true, leg: { mode: "taxi", min: 90, cost: "¥150–250" } },
@@ -854,36 +858,44 @@ function legHTML(l, p, k) {
   return `<li class="leg" aria-label="Getting there"><span class="rail"></span>${p && p.g && l.mode !== "plane" ? `<a href="${amapNav(p, m[2])}" target="_blank" rel="noopener">${body}<span class="go">AMAP ›</span></a>` : `<div class="l">${body}</div>`}</li>`;
 }
 
-function showDay(i) {
+let altOn = false;
+function showDay(i, keepAlt) {
+  if (!keepAlt) altOn = false;
   current = i;
   const d = DAYS[i];
+  const useAlt = !!(d.alt && altOn);
+  const slots = useAlt ? d.alt.slots : d.slots;
+  const title = useAlt ? d.alt.title : d.title;
+  const sum = useAlt ? d.alt.sum : d.sum;
+  const facts = useAlt ? d.alt.facts : d.facts;
   $("#v-days").style.setProperty("--city", `var(--${d.city})`);
   $("#v-days").style.setProperty("--city-soft", `var(--${d.city}-soft)`);
   $$("#strip .chip").forEach((b, j) => b.setAttribute("aria-current", j === i));
   const chip = $$("#strip .chip")[i]; chip && chip.scrollIntoView({ inline: "center", block: "nearest" });
   const dt = new Date(d.date + "T12:00:00+08:00");
   let n = 0; const seen = {};
-  const numbered = d.slots.map(s => (PLACES[s.p] && PLACES[s.p].g ? (seen[s.p] ||= ++n) : 0));
+  const numbered = slots.map(s => (PLACES[s.p] && PLACES[s.p].g ? (seen[s.p] ||= ++n) : 0));
   const mins = s => { if (!s.at || !s.to) return 0; const m = t => +t.slice(0, 2) * 60 + +t.slice(3, 5); return m(s.to) - m(s.at); };
-  const nearAt = {}; d.slots.forEach((s, si) => { if (NEARBY[s.p] && (!(s.p in nearAt) || mins(s) > mins(d.slots[nearAt[s.p]]))) nearAt[s.p] = si; });
+  const nearAt = {}; slots.forEach((s, si) => { if (NEARBY[s.p] && (!(s.p in nearAt) || mins(s) > mins(slots[nearAt[s.p]]))) nearAt[s.p] = si; });
   $("#dayview").innerHTML = `
     <div class="dv-head">
       <header class="dayhead">
         <div class="seal" aria-hidden="true"><div><b>${d.seal}</b><small>DEC</small></div></div>
         <div><div class="eyebrow">${dt.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Shanghai" })} · ${d.city === "sh" ? "Shanghai" : "Hangzhou"}</div>
-        <h1>${esc(d.title)}</h1><p>${d.sum}</p></div>
+        <h1>${esc(title)}</h1><p>${sum}</p></div>
       </header>
-      ${d.facts ? `<div class="facts">${d.facts.map(f => `<span class="fact ${f.warn ? "warn" : ""}">${ic(f.icon || (f.warn ? "alert" : "temp"), "sm")} ${f.t}</span>`).join("")}</div>` : ""}
+      ${facts ? `<div class="facts">${facts.map(f => `<span class="fact ${f.warn ? "warn" : ""}">${ic(f.icon || (f.warn ? "alert" : "temp"), "sm")} ${f.t}</span>`).join("")}</div>` : ""}
+      ${d.alt ? `<div class="plantabs" role="tablist"><button class="ptab${useAlt ? "" : " on"}" role="tab" aria-selected="${!useAlt}" data-alt="0">Plan A — Temples and tea hills</button><button class="ptab${useAlt ? " on" : ""}" role="tab" aria-selected="${useAlt}" data-alt="1">Alternate — OMG Heartbeat Park</button></div>` : ""}
     </div>
     <div class="daymap-wrap"><div id="daymap" class="map" role="img" aria-label="Map of today's stops"></div>
       <div class="maplegend"><span>Pins are numbered in the order of the day · + is an optional nearby extra</span></div></div>
     <div class="dv-plan">
-      <ol class="tl">${d.slots.map((s, si) => slotHTML(s, i, si, numbered[si], nearAt[s.p] === si)).join("")}</ol>
-      ${d.alt ? `<details class="altplan"><summary>Alternate plan — ${esc(d.alt.title)}</summary><p>${esc(d.alt.sum)}</p><ol class="tl">${d.alt.slots.map((s, si) => slotHTML(s, i + "a", si, 0, false)).join("")}</ol></details>` : ""}
+      <ol class="tl">${slots.map((s, si) => slotHTML(s, i, si, numbered[si], nearAt[s.p] === si)).join("")}</ol>
     </div>`;
+  $$("#dayview .ptab").forEach(b => b.onclick = () => { altOn = b.dataset.alt === "1"; showDay(current, true); window.scrollTo({ top: 0 }); });
   bindSlots();
   markNow();
-  drawDayMap(d, numbered);
+  drawDayMap(useAlt ? Object.assign({}, d, { slots: d.alt.slots }) : d, numbered);
   store.set("v2-day", i);
 }
 
@@ -922,7 +934,7 @@ function drawDayMap(d, numbered) {
     if (!last || last[0] !== p.g[0] || last[1] !== p.g[1]) pts.push(p.g);
     if (drawn[s.p]) return; drawn[s.p] = 1;
     L.marker(p.g, { icon: pinIcon(p, numbered[si]) }).addTo(dayMap)
-      .bindPopup(`<b>${numbered[si]}. ${esc(p.en)}</b><br><span class="cn">${esc(p.cn)}</span><br><span class="mono">${s.at}</span> · <a href="#s-${DAYS.indexOf(d)}-${si}">See in plan</a>`);
+      .bindPopup(`<b>${numbered[si]}. ${esc(p.en)}</b><br><span class="cn">${esc(p.cn)}</span><br><span class="mono">${s.at}</span> · <a href="#s-${current}-${si}">See in plan</a>`);
   });
   Object.keys(drawn).forEach(a => (NEARBY[a] || []).forEach(n => {
     const q = PLACES[n.p];
